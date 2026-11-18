@@ -86,8 +86,7 @@ namespace JusticiarValor
                 SermonRequests.FaithName.Named("FAITH"), visit.VisitTicks.ToStringTicksToPeriod().Named("DURATION"),
                 settings.requiredFraction.ToStringPercent().Named("FRACTION"), settings.goodwillPerConvert.Named("GOODWILL"),
                 settings.fullTurnoutGoodwill.ToString("0.#").Named("BONUS"), settings.maxTurnoutGoodwill.Named("MAXBONUS"),
-                (-settings.refusalGoodwill).Named("PENALTY"), (-visit.TurnedAwayGoodwill).Named("DECLINE"),
-                settings.codexMinMood.ToStringPercent().Named("MOOD"));
+                (-settings.refusalGoodwill).Named("PENALTY"), (-visit.TurnedAwayGoodwill).Named("DECLINE"));
             var node = new DiaNode(text);
             node.options.Add(new DiaOption("MJV_AudienceHostFor".Translate(justiciar.Named("PREACHER"), MJV_DefOf.MJV_ImperialCodexAuspex.LabelCap.Named("GIFT")))
             {

@@ -137,7 +137,7 @@ namespace JusticiarValor
 
     // What a justiciar's stay earns or costs the colony with the Empire, settled once, when he returns to it: goodwill for
     // the congregations beyond the minimum he asked for (capped), a penalty for every sermon refused or cancelled, and an
-    // imperial codex-auspex if he was treated well (no sermon refused, one held at least, his mood kept up).
+    // agreed gift for holding at least one sermon and refusing none. Lodging quests can also require a minimum mood.
     public class MissionRecord : IExposable
     {
         public int sermonsHeld;
@@ -148,6 +148,7 @@ namespace JusticiarValor
         private bool settled;
 
         public bool Settled => settled;
+        private bool SermonTermsMet => sermonsHeld >= 1 && refusals == 0;
 
         // His mean mood over the stay, sampled hourly; -1 before the first sample.
         public float AverageMood => moodSamples == 0 ? -1f : moodSum / moodSamples;
@@ -163,7 +164,7 @@ namespace JusticiarValor
 
         public bool EarnedCodex(SermonSettings settings)
         {
-            return refusals == 0 && sermonsHeld >= 1 && (moodSamples == 0 || AverageMood >= settings.codexMinMood);
+            return SermonTermsMet && (moodSamples == 0 || AverageMood >= settings.codexMinMood);
         }
 
         public int TurnoutGoodwill(SermonSettings settings)
@@ -203,6 +204,11 @@ namespace JusticiarValor
 
         public void Settle(Pawn justiciar, SermonSettings settings, Map map, Thing chosenGift = null, bool giveCodex = true)
         {
+            Settle(justiciar, settings, map, chosenGift, giveCodex, requireGiftMood: true);
+        }
+
+        internal void Settle(Pawn justiciar, SermonSettings settings, Map map, Thing chosenGift, bool giveCodex, bool requireGiftMood)
+        {
             if (settled)
             {
                 return;
@@ -216,7 +222,7 @@ namespace JusticiarValor
             }
             int bonus = TurnoutGoodwill(settings);
             int penalty = refusals * settings.refusalGoodwill;
-            bool earnedGift = EarnedCodex(settings) && map != null;
+            bool earnedGift = map != null && (requireGiftMood ? EarnedCodex(settings) : SermonTermsMet);
             Thing gift = earnedGift ? chosenGift : null;
             if (earnedGift && gift == null && giveCodex && MJV_DefOf.MJV_ImperialCodexAuspex != null)
             {
@@ -252,7 +258,7 @@ namespace JusticiarValor
             {
                 text += "\n\n" + "MJV_MissionSettledGift".Translate(justiciar.Named("JUSTICIAR"), giftLabel.Named("GIFT"));
             }
-            else if ((giveCodex || chosenGift != null) && refusals == 0 && sermonsHeld > 0)
+            else if (requireGiftMood && (giveCodex || chosenGift != null) && SermonTermsMet)
             {
                 text += "\n\n" + "MJV_MissionSettledNoGift".Translate(justiciar.Named("JUSTICIAR"), settings.codexMinMood.ToStringPercent().Named("MOOD"));
             }

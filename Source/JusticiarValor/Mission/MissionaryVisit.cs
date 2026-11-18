@@ -287,7 +287,7 @@ namespace JusticiarValor
             {
                 offeredGear = null; // Settlement now owns it, including disposal when the gift was not earned.
             }
-            record.Settle(preacher, settings, Map, gift, giveCodex: !choseGear);
+            record.Settle(preacher, settings, Map, gift, giveCodex: !choseGear, requireGiftMood: false);
             DiscardOfferedGear();
         }
 

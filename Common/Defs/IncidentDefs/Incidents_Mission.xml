@@ -42,7 +42,6 @@
           <fullTurnoutGoodwill>5</fullTurnoutGoodwill>
           <maxTurnoutGoodwill>20</maxTurnoutGoodwill>
           <refusalGoodwill>-4</refusalGoodwill>
-          <codexMinMood>0.5</codexMinMood>
         </sermon>
       </li>
     </modExtensions>

@@ -33,8 +33,8 @@ recruitment warning only when recruitment is enabled. Settings text is available
   no refused/cancelled requests, and at least 70% average mood. Early full conversion waives only the sermon count.
   The research project's existing requirement of two applied techprints is unchanged.
 - The event's existing reception dialogue offers a codex-auspex or one displayed item with a budget of 2,800–3,000.
-  The chosen item is saved, not rerolled when talking again, and delivered only if the existing hospitality conditions
-  are met. An unchosen or unearned item is discarded. Ordinary events offer no techprints.
+  The chosen item is saved, not rerolled when talking again, and delivered if at least one sermon was completed
+  and none were refused or cancelled. An unchosen or unearned item is discarded. Ordinary events offer no techprints.
 - Other newly generated titled Imperial NPCs have a 2% chance to carry one codex. The postfix only adds an item;
   it does not replace inventory, alter titles or modify pawn-kind defs. Player pawns, justiciars, dead pawns,
   requests forbidding gear, and inventories already containing a codex are excluded. Returning world pawns do not reroll.

@@ -596,6 +596,15 @@ namespace JusticiarValorValidation
                 yield return step;
             }
             Check(lastWait, "a second sermon is under way for the save");
+
+            // An ongoing visit can already have a full day of low mood samples in its save.
+            float currentMood = preacher.needs.mood.CurLevelPercentage;
+            preacher.needs.mood.CurLevelPercentage = 0.1f;
+            for (int hour = 0; hour < 24; hour++)
+            {
+                job.Record.SampleMood(preacher);
+            }
+            preacher.needs.mood.CurLevelPercentage = currentMood;
         }
 
         // ---------------------------------------------------------------------------------------------------------
@@ -882,15 +891,8 @@ namespace JusticiarValorValidation
                         "the selected event reward and its identity survive saving and loading");
                     Thing selectedGift = job.OfferedGear;
                     Check(job.Record.sermonsHeld == 2, "both of his sermons are recorded for his return (" + job.Record.sermonsHeld + ")");
-                    // This is the successful-delivery case. A noble standing outdoors on a random quick-test map can
-                    // otherwise finish below the gift's mood threshold, correctly withholding it. Supply known happy
-                    // samples before settling; the blueprint boundary checks independently exercise low average mood.
-                    preacher.needs.mood.CurLevelPercentage = 0.85f;
-                    for (int sample = 0; sample < 128 && job.Record.AverageMood < 0.6f; sample++)
-                    {
-                        job.Record.SampleMood(preacher);
-                    }
-                    Check(job.Record.EarnedCodex(job.Settings), "the successful event delivery has met its hospitality conditions (average mood "
+                    Check(job.Record.refusals == 0 && job.Record.AverageMood >= 0f && job.Record.AverageMood < 0.5f,
+                        "the reloaded visitor has a low average mood and no refused sermons (average mood "
                         + job.Record.AverageMood.ToStringPercent() + ")");
                     int bonus = job.Record.TurnoutGoodwill(job.Settings);
                     int goodwill0 = empire.PlayerGoodwill;
@@ -906,7 +908,7 @@ namespace JusticiarValorValidation
                     {
                         yield return step;
                     }
-                    Check(lastWait && job.OfferedGear == null, "the saved choice is delivered once and released from the visit's ownership");
+                    Check(lastWait && job.OfferedGear == null, "the selected event gift is delivered despite low mood and released from the visit's ownership");
                     foreach (Pawn pawn in visit.ownedPawns.ToList())
                     {
                         pawn.Destroy();
