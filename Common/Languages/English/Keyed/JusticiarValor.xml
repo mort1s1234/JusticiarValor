@@ -13,6 +13,9 @@
 	<MJV_PromachosArmorTip>Psychic shield: absorbs gunfire, projectiles, blasts and blows struck in melee. Its strength follows the wearer's psychic sensitivity ({0}): {1} energy for every 100%. It recharges a few seconds after the last hit, and resets some time after it breaks.\n\nInvictus: every hit the shield absorbs stores energy for the Invictus ability. The stored energy fades once the wearer has gone {2} seconds without taking damage.</MJV_PromachosArmorTip>
 	<MJV_InvictusNoArmor>Needs a Promachos armor's psychic shield</MJV_InvictusNoArmor>
 	<MJV_InvictusNotCharged>Not enough stored energy ({0}, needs {1}). The psychic shield stores energy from the hits it absorbs.</MJV_InvictusNotCharged>
+	<MJV_PromachosArmorDescription>Activated eltex woven into plasteel powers a psychic shield that absorbs gunfire, explosions and melee blows. The shield grows stronger with the wearer's psychic sensitivity.\n\nAbsorbed hits store charge for Invictus. This charge fades after a period without damage. The wearer can spend it to move and attack faster for a few seconds.\n\nJusticiars of the Empire wear Promachos armor into battle against warlocks.</MJV_PromachosArmorDescription>
+	<MJV_InvictusDescription>Spend the charge stored by the psychic shield to move faster, strike more accurately in melee and shorten the time between attacks. The wearer also aims faster. More charge extends the effect from 4 to 8 seconds. The shield continues its normal recovery.</MJV_InvictusDescription>
+	<MJV_InvictusOverdriveDescription>The armor's servos use stored charge to quicken movement, aiming and attacks, and improve melee accuracy.</MJV_InvictusOverdriveDescription>
 
 	<!-- Energy psyspear -->
 	<MJV_PsyOrbToggle>Psy-orbs</MJV_PsyOrbToggle>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <PawnKindDef ParentName="ImperialFighterBase">
+  <PawnKindDef Name="MJV_JusticiarBase" ParentName="ImperialFighterBase">
     <defName>MJV_Justiciar</defName>
     <label>justiciar</label>
     <labelPlural>justiciars</labelPlural>

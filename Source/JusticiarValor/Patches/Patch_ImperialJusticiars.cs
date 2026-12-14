@@ -15,15 +15,13 @@ namespace JusticiarValor
     //   GenerateTrader(PawnGroupMakerParms, PawnGroupMaker, TraderKindDef) has the same signature on 1.6 and 1.7.
     // - Two of the six janissaries escorting a bestower are justiciars. QuestNode_Root_BestowingCeremony.RunInt generates
     //   the escort in a loop from PawnKindDefOf.Empire_Fighter_Janissary (1.6: Quest.GeneratePawn, 1.7: GeneratePawn_NewTemp);
-    //   the transpiler replaces that one field load with BestowerEscortKind.
+    //   keep that field load visible to other ceremony mods and filter the result.
     public static class Patch_ImperialJusticiars
     {
         public const string TributeCollectorCategory = "TributeCollector";
 
         // How many of the bestower's escort are justiciars.
         public const int JusticiarsInBestowerEscort = 2;
-
-        private static int bestowerEscortMade;
 
         public static MethodBase GenerateTraderMethod() => AccessTools.Method(typeof(PawnGroupKindWorker_Trader), "GenerateTrader");
 
@@ -32,13 +30,13 @@ namespace JusticiarValor
         public static void GenerateTraderPrefix(PawnGroupMakerParms parms, PawnGroupMaker groupMaker, TraderKindDef traderKind, out List<PawnGenOption> __state)
         {
             __state = null;
-            if (traderKind?.category != TributeCollectorCategory || groupMaker == null || MJV_DefOf.MJV_Justiciar == null
+            if (traderKind?.category != TributeCollectorCategory || groupMaker == null || MJV_DefOf.MJV_TributeJusticiar == null
                 || parms?.faction == null || parms.faction != Find.FactionManager.OfEmpire)
             {
                 return;
             }
             __state = groupMaker.traders;
-            groupMaker.traders = new List<PawnGenOption> { new PawnGenOption { kind = MJV_DefOf.MJV_Justiciar, selectionWeight = 1f } };
+            groupMaker.traders = new List<PawnGenOption> { new PawnGenOption { kind = MJV_DefOf.MJV_TributeJusticiar, selectionWeight = 1f } };
         }
 
         // The Empire's trader group is shared by every caravan: its traders are put back whatever happened.
@@ -51,25 +49,21 @@ namespace JusticiarValor
             return __exception;
         }
 
-        public static void BestowingRunIntPrefix()
+        public static IEnumerable<CodeInstruction> BestowingRunIntTranspiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
         {
-            bestowerEscortMade = 0;
-        }
-
-        public static IEnumerable<CodeInstruction> BestowingRunIntTranspiler(IEnumerable<CodeInstruction> instructions)
-        {
+            LocalBuilder made = generator.DeclareLocal(typeof(int));
             FieldInfo janissary = AccessTools.Field(typeof(PawnKindDefOf), nameof(PawnKindDefOf.Empire_Fighter_Janissary));
-            MethodInfo escortKind = AccessTools.Method(typeof(Patch_ImperialJusticiars), nameof(BestowerEscortKind));
+            MethodInfo escortKind = AccessTools.Method(typeof(Patch_ImperialJusticiars), nameof(NextEscort));
             int replaced = 0;
             foreach (CodeInstruction instruction in instructions)
             {
+                yield return instruction;
                 if (instruction.LoadsField(janissary))
                 {
-                    instruction.opcode = OpCodes.Call;
-                    instruction.operand = escortKind;
+                    yield return new CodeInstruction(OpCodes.Ldloca, made);
+                    yield return new CodeInstruction(OpCodes.Call, escortKind);
                     replaced++;
                 }
-                yield return instruction;
             }
             if (replaced != 1)
             {
@@ -78,13 +72,25 @@ namespace JusticiarValor
             }
         }
 
-        // The kind of the bestower's next escort: justiciars first, then janissaries.
-        public static PawnKindDef BestowerEscortKind()
+        private static PawnKindDef NextEscort(PawnKindDef original, ref int made)
         {
-            bestowerEscortMade++;
-            return bestowerEscortMade <= JusticiarsInBestowerEscort && MJV_DefOf.MJV_Justiciar != null
-                ? MJV_DefOf.MJV_Justiciar
-                : PawnKindDefOf.Empire_Fighter_Janissary;
+            if (original != PawnKindDefOf.Empire_Fighter_Janissary || made >= JusticiarsInBestowerEscort)
+            {
+                return original;
+            }
+            // RunInt writes the resolved faction to the slate immediately before the escort loop.
+            return BestowerEscortKind(QuestGen.slate.Get<Faction>("bestowingFaction"), ref made);
+        }
+
+        public static PawnKindDef BestowerEscortKind(Faction faction, ref int made)
+        {
+            if (made < JusticiarsInBestowerEscort && faction != null && faction == Faction.OfEmpire
+                && MJV_DefOf.MJV_Justiciar != null)
+            {
+                made++;
+                return MJV_DefOf.MJV_Justiciar;
+            }
+            return PawnKindDefOf.Empire_Fighter_Janissary;
         }
     }
 }

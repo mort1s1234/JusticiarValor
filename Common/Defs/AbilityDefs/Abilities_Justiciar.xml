@@ -53,7 +53,7 @@
 		<label>Invictus</label>
 		<description>Release the energy the psychic shield has stored from the hits it absorbed. The shield is refilled and overcharged, and the armor's servos are overdriven: the wearer moves and strikes at a blinding pace for several seconds, leaving afterimages in their wake. The more energy is stored, the longer it lasts.</description>
 		<iconPath>UI/Abilities/MJV_Invictus</iconPath>
-		<cooldownTicksRange>2700</cooldownTicksRange>
+		<cooldownTicksRange>4200</cooldownTicksRange>
 		<targetRequired>false</targetRequired>
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -77,7 +77,7 @@
 		</verbProperties>
 		<comps>
 			<li Class="JusticiarValor.CompProperties_AbilityInvictus">
-				<minChargeFraction>0.35</minChargeFraction>
+				<minChargeFraction>0.45</minChargeFraction>
 				<durationSeconds>4~8</durationSeconds>
 				<hediff>MJV_InvictusOverdrive</hediff>
 				<releaseSound>Psycast_Skip_Exit</releaseSound>

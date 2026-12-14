@@ -44,6 +44,11 @@ namespace JusticiarValor
         public static ShaderTypeDef MJV_ThreatPulse;
 
         public static PawnKindDef MJV_Justiciar;
+#if RIMWORLD_1_6
+        public static PawnKindDef MJV_TributeJusticiar => MJV_Justiciar;
+#else
+        public static PawnKindDef MJV_TributeJusticiar;
+#endif
 
         public static ResearchProjectDef MJV_JusticiarGear;
 

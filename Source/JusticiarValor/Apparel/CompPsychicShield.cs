@@ -8,8 +8,7 @@ namespace JusticiarValor
 {
     public class CompProperties_PsychicShield : CompProperties
     {
-        // Damage the shield absorbs before it breaks, per point of the wearer's psychic sensitivity (the Promachos gear's
-        // own offsets included), clamped to energyMaxRange: 100 gives about 155 to a baseline wearer of the full set.
+        // Damage the shield absorbs before it breaks, per point of the wearer's psychic sensitivity, including worn gear.
         public float energyPerSensitivity = 100f;
 
         public FloatRange energyMaxRange = new FloatRange(0f, 300f);
@@ -37,7 +36,7 @@ namespace JusticiarValor
 
         public float chargeDrainPerSecond = 2f;
 
-        // Invictus overcharges the shield to this multiple of the maximum.
+        // The 1.6 assembly reads this shared XML field. Invictus on 1.7 leaves shield energy unchanged.
         public float overdriveEnergyFactor = 1.5f;
 
         public float drawSize = 2.05f;
@@ -82,10 +81,10 @@ namespace JusticiarValor
 
         public bool Overdriven => Find.TickManager != null && Find.TickManager.TicksGame < overdriveUntilTick;
 
-        // The shield's maximum before any overcharge. Off a wearer: the maximum for a psychic sensitivity of 100%.
+        // The shield's maximum. Off a wearer: the maximum for a psychic sensitivity of 100%.
         public float BaseEnergyMax => MaxFor(Wearer);
 
-        public float EnergyMax => BaseEnergyMax * (Overdriven ? Props.overdriveEnergyFactor : 1f);
+        public float EnergyMax => BaseEnergyMax;
 
         public float Energy => energy < 0f ? BaseEnergyMax : energy;
 
@@ -167,15 +166,14 @@ namespace JusticiarValor
                 }
                 return;
             }
-            float max = EnergyMax;
-            if (energy > max)
+            if (energy > baseMax)
             {
-                // Overcharge drains back once Invictus ends, and so does energy above a lowered sensitivity's maximum.
-                energy = System.Math.Max(max, energy - System.Math.Max(baseMax, Props.energyPerSensitivity) / 120f);
+                // Let excess energy decay when the wearer's sensitivity drops.
+                energy = System.Math.Max(baseMax, energy - System.Math.Max(baseMax, Props.energyPerSensitivity) / 120f);
             }
-            else if (energy < max && (Overdriven || now - lastHitTick > Props.rechargeDelayTicks))
+            else if (energy < baseMax && now - lastHitTick > Props.rechargeDelayTicks)
             {
-                energy = System.Math.Min(max, energy + Props.rechargePerSecond / 60f * (Overdriven ? 3f : 1f));
+                energy = System.Math.Min(baseMax, energy + Props.rechargePerSecond / 60f);
             }
         }
 
@@ -254,14 +252,12 @@ namespace JusticiarValor
             }
         }
 
-        // Invictus: spends the stored charge, refills the shield and overcharges it for the given time.
+        // Invictus spends stored charge independently of the shield's energy and reset timer.
         public float ReleaseCharge(int overdriveTicks)
         {
             float released = ChargeFraction;
             charge = 0f;
-            ticksToReset = -1;
             overdriveUntilTick = Find.TickManager.TicksGame + overdriveTicks;
-            energy = EnergyMax;
             lastKeepDisplayTick = Find.TickManager.TicksGame;
             return released;
         }
