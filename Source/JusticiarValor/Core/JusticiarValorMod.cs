@@ -34,6 +34,15 @@ namespace JusticiarValor
             // the loading event has resolved Defs and bound DefOfs, before gameplay can cast any abilities.
             LongEventHandler.ExecuteWhenFinished(() =>
             {
+#if !RIMWORLD_1_6
+                MJV_DefOf.MJV_Apparel_PromachosArmor.description = "MJV_PromachosArmorDescription".Translate();
+                MJV_DefOf.MJV_Invictus.description = "MJV_InvictusDescription".Translate();
+                MJV_DefOf.MJV_InvictusOverdrive.description = "MJV_InvictusOverdriveDescription".Translate();
+                PawnKindDef collector = MJV_DefOf.MJV_TributeJusticiar;
+                collector.label = MJV_DefOf.MJV_Justiciar.label;
+                collector.labelPlural = MJV_DefOf.MJV_Justiciar.labelPlural;
+                collector.description = MJV_DefOf.MJV_Justiciar.description;
+#endif
                 foreach (MethodBase cast in Patch_WarlockbaneDeflectVEF.TargetMethods())
                 {
                     Patch(harmony, "spell deflection against Vanilla Expanded Framework abilities (Warlockbane shield)", cast,
@@ -47,7 +56,6 @@ namespace JusticiarValor
                 finalizer: AccessTools.Method(typeof(Patch_ImperialJusticiars), nameof(Patch_ImperialJusticiars.GenerateTraderFinalizer)));
             Patch(harmony, "justiciars in the bestower's escort",
                 Patch_ImperialJusticiars.BestowingRunIntMethod(),
-                prefix: AccessTools.Method(typeof(Patch_ImperialJusticiars), nameof(Patch_ImperialJusticiars.BestowingRunIntPrefix)),
                 transpiler: AccessTools.Method(typeof(Patch_ImperialJusticiars), nameof(Patch_ImperialJusticiars.BestowingRunIntTranspiler)));
             Patch(harmony, "rare codex-auspex carried by imperial nobles",
                 Patch_ImperialCodexInventory.TargetMethod(),

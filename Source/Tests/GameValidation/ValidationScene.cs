@@ -504,7 +504,8 @@ namespace JusticiarValorValidation
             justiciar.health.RestorePart(justiciar.RaceProps.body.corePart);
 
             JusticiarValidation.Line("== Invictus");
-            chargeField.SetValue(shield, 120f);
+            chargeField.SetValue(shield, shield.Props.chargeMax);
+            float energyBeforeCast = shield.Energy;
             float speed0 = justiciar.GetStatValue(StatDefOf.MoveSpeed);
             Check(!invictus.GizmoDisabled(out string reason), "Invictus is castable with a full charge " + reason);
             invictus.Activate(new LocalTargetInfo(justiciar), new LocalTargetInfo(justiciar));
@@ -513,10 +514,9 @@ namespace JusticiarValorValidation
             int fullChargeTicks = (int)(invictus.def.comps.OfType<CompProperties_AbilityInvictus>().Single().durationSeconds.max * 60f);
             Check(overdrive != null && ticksLeft == fullChargeTicks,
                 "Invictus overdrives the wearer for its configured maximum at a full charge (" + ticksLeft + "/" + fullChargeTicks + " ticks)");
-            float overcharged = shield.BaseEnergyMax * shield.Props.overdriveEnergyFactor;
-            Check(shield.Overdriven && Math.Abs(shield.EnergyMax - overcharged) < 0.01f && Math.Abs(shield.Energy - overcharged) < 0.01f && shield.Charge == 0f,
-                "Invictus spends the charge and overcharges the shield to " + shield.Props.overdriveEnergyFactor.ToStringPercent() + " (" + shield.Energy + ")");
-            Check(justiciar.GetStatValue(StatDefOf.MoveSpeed) > speed0 + 2f, "the overdrive speeds the wearer up (" + speed0 + " -> " + justiciar.GetStatValue(StatDefOf.MoveSpeed) + ")");
+            Check(shield.Overdriven && shield.EnergyMax == shield.BaseEnergyMax && shield.Energy == energyBeforeCast && shield.Charge == 0f,
+                "Invictus spends the charge without changing shield energy or capacity");
+            Check(justiciar.GetStatValue(StatDefOf.MoveSpeed) > speed0, "the overdrive speeds the wearer up (" + speed0 + " -> " + justiciar.GetStatValue(StatDefOf.MoveSpeed) + ")");
             Check(EffectCount("InvictusBurstFx") == 1, "Invictus plays its burst");
             Check(shield.EltexGlow == 1f, "the armor's eltex inlays blaze while Invictus releases the charge");
             yield return 5;
@@ -778,7 +778,8 @@ namespace JusticiarValorValidation
                     }).ToList();
                     Pawn trader = caravan.FirstOrDefault(p => p.trader?.traderKind == kind);
                     bool tribute = kind.category == Patch_ImperialJusticiars.TributeCollectorCategory;
-                    Check(trader != null && (trader.kindDef == MJV_DefOf.MJV_Justiciar) == tribute,
+                    Check(trader != null && trader.GetTraderCaravanRole() == TraderCaravanRole.Trader
+                        && (trader.kindDef == MJV_DefOf.MJV_TributeJusticiar) == tribute,
                         (tribute ? "a justiciar leads the tribute collector's caravan" : "an ordinary imperial caravan keeps its trader")
                         + " (" + trader?.kindDef.defName + ")");
                     foreach (Pawn pawn in caravan)
@@ -788,8 +789,10 @@ namespace JusticiarValorValidation
                 }
                 Check(Harmony.GetPatchInfo(Patch_ImperialJusticiars.BestowingRunIntMethod())?.Transpilers.Any(p => p.owner == JusticiarValorMod.HarmonyId) == true,
                     "the bestowing ceremony's escort is patched");
-                Patch_ImperialJusticiars.BestowingRunIntPrefix();
-                List<PawnKindDef> escort = Enumerable.Range(0, 6).Select(_ => Patch_ImperialJusticiars.BestowerEscortKind()).ToList();
+                int made = 0;
+                Check(Patch_ImperialJusticiars.BestowerEscortKind(Faction.OfPlayer, ref made) == PawnKindDefOf.Empire_Fighter_Janissary && made == 0,
+                    "a non-imperial ceremony keeps its original escort");
+                List<PawnKindDef> escort = Enumerable.Range(0, 6).Select(_ => Patch_ImperialJusticiars.BestowerEscortKind(empire, ref made)).ToList();
                 Check(escort.Count(k => k == MJV_DefOf.MJV_Justiciar) == Patch_ImperialJusticiars.JusticiarsInBestowerEscort
                     && escort.Count(k => k == PawnKindDefOf.Empire_Fighter_Janissary) == 6 - Patch_ImperialJusticiars.JusticiarsInBestowerEscort,
                     "two of the bestower's six guards are justiciars (" + string.Join(", ", escort.Select(k => k.defName)) + ")");

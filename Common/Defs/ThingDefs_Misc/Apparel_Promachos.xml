@@ -21,7 +21,7 @@
 			<drawSize>(1, 1)</drawSize>
 		</graphicData>
 		<statBases>
-			<WorkToMake>55000</WorkToMake>
+			<WorkToMake>120000</WorkToMake>
 			<MaxHitPoints>340</MaxHitPoints>
 			<Mass>11</Mass>
 			<Flammability>0.4</Flammability>
@@ -41,9 +41,9 @@
 		</costList>
 		<equippedStatOffsets>
 			<MoveSpeed>-0.25</MoveSpeed>
-			<PainShockThreshold>0.10</PainShockThreshold>
-			<PsychicSensitivityOffset>0.25</PsychicSensitivityOffset>
-			<PsychicEntropyMax>15</PsychicEntropyMax>
+			<PainShockThreshold>0.05</PainShockThreshold>
+			<PsychicSensitivityOffset>0.15</PsychicSensitivityOffset>
+			<PsychicEntropyMax>10</PsychicEntropyMax>
 			<SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.3</SlaveSuppressionOffset>
 		</equippedStatOffsets>
 		<recipeMaker>
@@ -116,7 +116,7 @@
 		</thingCategories>
 		<comps>
 			<!-- The shield's maximum is energyPerSensitivity x the wearer's psychic sensitivity (this armor's and the helmet's
-			     offsets included: a baseline wearer of the full set has 155%), clamped to energyMaxRange. -->
+			     offsets included), clamped to energyMaxRange. -->
 			<li Class="JusticiarValor.CompProperties_PsychicShield">
 				<energyPerSensitivity>45</energyPerSensitivity>
 				<energyMaxRange>50~220</energyMaxRange>
@@ -173,9 +173,9 @@
 			<drawSize>(1, 1)</drawSize>
 		</graphicData>
 		<statBases>
-			<MaxHitPoints>260</MaxHitPoints>
-			<WorkToMake>36000</WorkToMake>
-			<Mass>2.8</Mass>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToMake>45000</WorkToMake>
+			<Mass>1.8</Mass>
 			<Flammability>0.3</Flammability>
 			<ArmorRating_Sharp>1.10</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.46</ArmorRating_Blunt>
@@ -190,10 +190,9 @@
 			<VPE_Eltex MayRequire="VanillaExpanded.VPsycastsE">8</VPE_Eltex>
 		</costList>
 		<equippedStatOffsets>
-			<PainShockThreshold>0.05</PainShockThreshold>
-			<PsychicSensitivityOffset>0.30</PsychicSensitivityOffset>
-			<PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
-			<PsychicEntropyMax>20</PsychicEntropyMax>
+			<PsychicSensitivityOffset>0.20</PsychicSensitivityOffset>
+			<PsychicEntropyRecoveryRate>0.10</PsychicEntropyRecoveryRate>
+			<PsychicEntropyMax>10</PsychicEntropyMax>
 			<SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.2</SlaveSuppressionOffset>
 		</equippedStatOffsets>
 		<recipeMaker>

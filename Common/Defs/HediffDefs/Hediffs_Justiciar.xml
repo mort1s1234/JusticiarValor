@@ -134,8 +134,7 @@
 		<stages>
 			<li>
 				<statOffsets>
-					<MoveSpeed>2.6</MoveSpeed>
-					<MeleeDodgeChance>10</MeleeDodgeChance>
+					<MoveSpeed>0.5</MoveSpeed>
 					<MeleeHitChance>4</MeleeHitChance>
 				</statOffsets>
 				<statFactors>

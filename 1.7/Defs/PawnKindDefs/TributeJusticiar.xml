@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="MJV_JusticiarBase">
+    <defName>MJV_TributeJusticiar</defName>
+    <trader>true</trader>
+  </PawnKindDef>
+</Defs>

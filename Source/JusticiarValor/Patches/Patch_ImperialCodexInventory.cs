@@ -19,6 +19,7 @@ namespace JusticiarValor
             Faction faction = pawn?.Faction;
             ThingDef codex = MJV_DefOf.MJV_ImperialCodexAuspex;
             if (request.ForceNoGear || pawn == null || pawn.Dead || pawn.kindDef == MJV_DefOf.MJV_Justiciar
+                || pawn.kindDef == MJV_DefOf.MJV_TributeJusticiar
                 || faction == null || faction.IsPlayer || faction.def.categoryTag != "Empire"
                 || pawn.royalty?.GetCurrentTitle(faction) == null || pawn.inventory == null || codex == null)
             {

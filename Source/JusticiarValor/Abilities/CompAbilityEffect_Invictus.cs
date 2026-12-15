@@ -25,8 +25,7 @@ namespace JusticiarValor
         }
     }
 
-    // Invictus (Promachos armor): releases the energy the psychic shield stored from absorbed hits into the shield and
-    // the armor's servos: the shield is refilled and overcharged, and the wearer moves and strikes far faster.
+    // Invictus uses the charge from absorbed hits to power the armor's servos.
     public class CompAbilityEffect_Invictus : CompAbilityEffect
     {
         public new CompProperties_AbilityInvictus Props => (CompProperties_AbilityInvictus)props;
